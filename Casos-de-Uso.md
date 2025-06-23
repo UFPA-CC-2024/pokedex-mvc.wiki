@@ -90,7 +90,61 @@
 
 ## [UC-004] Cadastrar Conta
 
+### Atores
+- Usuário não autenticado
+
+### Pré-condições
+
+### Fluxo Principal
+1. O usuário acessa a opção "Criar conta" na página de login
+2. O sistema exibe formulário com campos:
+  * E-mail (validação em tempo
+  * Nome de usuário (3-20 caracteres)
+  * Senha (mínimo 8 caracteres)
+  * Confirmação de senha
+3. O usuário preenche os campos e submete o formulário
+4. O sistema valida [RF-008]:
+  * E-mail único e formatado corretamente
+  * Nome de usuário disponível
+5. O sistema:
+  * Criptografa senha com bcrypt [RNF-001]
+  * Armazena dados no banco
+6. O sistema redireciona para página de login com mensagem: "Conta criada! Faça login para continuar"
+
+### Fluxos Alternativos
+
+#### [FA-001] Campos Inválidos
+4. Se validação falhar:
+  * Exibe erros específicos abaixo dos campos
+  * Mantém dados preenchidos (exceto senhas)
+
+#### [FA-002] E-mail/nome já cadastrado
+4. Se e-mail ou nome existirem:
+  * Exibe mensagem: "E-mail/nome já está em uso"
+
 ## [UC-005] Fazer Login
+
+### Atores
+- Usuário não autenticado (com conta cadastrada)
+
+### Pré-condições
+- Conta previamente cadastrada [UC-004]
+
+### Fluxo Principal
+1. O usuário acessa a página de login
+2. O sistema exibe formulário com campos:
+  * E-mail/Nome de usuário
+  * Senha
+  * Checkbox "Manter conectado" (opcional)
+3. O usuário preenche os campos e submete o formulário
+4. O sistema verifica [RF-009]:
+  * Existência da conta
+  * Correspondência da senha (via bcrypt)
+5. O sistema:
+  * Cria sessão
+  * Armazena token na sessão
+  * Registra horário do login
+6. Redireciona para a página inicial com mensagem: "Bem-vindo(a) de volta, <username>!"
 
 ## [UC-006] Gerenciar Perfil
 
