@@ -146,18 +146,85 @@
   * Registra horário do login
 6. Redireciona para a página inicial com mensagem: "Bem-vindo(a) de volta, <username>!"
 
+### Fluxos Alternativos
+
+#### FA-01: Credenciais inválidas
+5. Se falhar na validação:
+  * Exibe imagem genérica: "E-mail/senha incorretos"
+
 ## [UC-006] Gerenciar Perfil
+
+### Atores
+- Usuário autenticado
+
+### Pré-Condições
+- Usuário logado [UC-005]
+
+### Fluxo Principal
+1. O usuário acessa "Meu Perfil" no menu
+2. O sistema exibe:
+  * Seção de Informações
+    - Nome de Usuário
+    - E-mail
+    - Data de cadastro
+  * Controles
+    - Botão "Editar Perfil"
+    - Botão "Alterar Senha"
+    - Botão "Excluir Conta" 
+3. O usuário seleciona "Editar Perfil"
+4. O sistema exibe formulário editável com: 
+  * Campo para novo nome de usuário
+  * Campo para novo e-mail
+5. O usuário faz as alterações e confirma
+6. O sistema valida [RF-010]:
+  * Nome de Usuário único
+  * E-mail válido e único (se alterado)
+7. O sistema:
+  * Atualiza os dados
+  * Retorna mensagem: "Perfil atualizado com sucesso!"
+
+### Fluxos Alternativos
+
+#### FA-01: Campos inválidos
+7. Se a validação falhar:
+  * Exibe erro sob o campo
+  * Mantém dados válidos preenchidos
 
 ## [UC-007] Excluir Conta
 
+### Atores
+- Usuário autenticado
+
+### Pré-condições
+- Usuário logado [UC-005]
+- Sem transações pendentes
+
+### Fluxo Principal
+1. O usuário acessa "Configurações" > "Excluir Conta"
+2. O sistema exige confirmação de senha.
+3. O sistema valida [RF-011]:
+  * Senha correta
+4. O sistema:
+  * Remove dados pessoais
+  * Redireciona para página inicial com mensagem: "Sua conta foi excluída permanentemente"
+
+### Fluxos Alternativos
+
 ## [UC-008] Marcar Pokémon como capturado
+
+### Atores
+- Usuário autenticado
+
+### Pré-condições
+- Usuário logado [UC-005]
+- Pokémon existente na base (1-151) [RF-003]
+
+### Fluxo Principal
+1. O usuário acessa a página de um pokemón [UC-003]
+2. 
 
 ## [UC-009] Consultar Histórico de Capturas
 
 ## [UC-010] Carregar dados iniciais 
 
-## [UC-011] Aplicar segurança
-
 ## [UC-012] Adaptar Interface
-
-## [UC-013] Fornecer feedback visual
